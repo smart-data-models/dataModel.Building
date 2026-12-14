@@ -1,52 +1,103 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BuildingType: 
-      $ref: "https://smart-data-models.github.io/dataModel.Building/BuildingType/model.yaml#/BuildingType"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Building/BuildingType/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic building type. This entity is associated with the vertical segments of smart home, smart cities, industry and related IoT applications. The building type includes a hierarchical structure that allows building types to be grouped in a flexible way.
   title: BuildingType
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BuildingType
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Building/BuildingType/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Building/BuildingType/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic building type. This entity is associated with the vertical segments of smart home, smart cities, industry and related IoT applications. The building type includes a hierarchical structure that allows building types to be grouped in a flexible way.
+  version: 0.0.3
+externalDocs:
+  description: BuildingType data model
+  url: https://github.com/smart-data-models/dataModel.Building/tree/master/BuildingType
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBuildingTypeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BuildingType
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BuildingType'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Building/BuildingType/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BuildingType:57b912ab-eb47-4cd5-bc9d-73abece1f1b3
+                    type: BuildingType
+                    buildingTypeChildren:
+                    - urn:ngsi-ld:BuildingType:e4291e84-58f8-11e8-84c3-77e4f1f8c4f1
+                    - urn:ngsi-ld:BuildingType:a71c7a08-58f9-11e8-a41e-4bcb7249360e
+                    - urn:ngsi-ld:BuildingType:afac9bbc-58f9-11e8-b587-1f0d57b81bb4
+                    buildingTypeParent: urn:ngsi-ld:BuildingType:4146335f-839f-4ff9-a575-6b4e6232b734
+                    dataProvider: https://provider.example.com
+                    description: Standard building type definition for a domestic house
+                    name: House
+                    root: false
+                    source: https://source.example.com
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Building/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Building/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Building/BuildingType/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BuildingType:57b912ab-eb47-4cd5-bc9d-73abece1f1b3
+                    type: BuildingType
+                    buildingTypeChildren:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:BuildingType:e4291e84-58f8-11e8-84c3-77e4f1f8c4f1
+                      - urn:ngsi-ld:BuildingType:a71c7a08-58f9-11e8-a41e-4bcb7249360e
+                      - urn:ngsi-ld:BuildingType:afac9bbc-58f9-11e8-b587-1f0d57b81bb4
+                    buildingTypeParent:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingType:4146335f-839f-4ff9-a575-6b4e6232b734
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    description:
+                      type: Property
+                      value: Standard building type definition for a domestic house
+                    name:
+                      type: Property
+                      value: House
+                    root:
+                      type: Property
+                      value: false
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Building/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Building/master/context.jsonld
+components:
+  schemas:
+    BuildingType:
+      $ref: https://smart-data-models.github.io/dataModel.Building/BuildingType/model.yaml#/BuildingType

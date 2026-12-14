@@ -1,52 +1,188 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Building: 
-      $ref: "https://smart-data-models.github.io/dataModel.Building/Building/model.yaml#/Building"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Building/Building/swagger.yaml
 info:
-  description:  |
-    Information on a given Building
   title: Building
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Building
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Building/Building/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Building/Building/examples/example-normalized.jsonld"
+  description: Information on a given Building
+  version: 0.0.3
+externalDocs:
+  description: Building data model
+  url: https://github.com/smart-data-models/dataModel.Building/tree/master/Building
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBuildingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Building
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Building'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Building/Building/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Building:building-a85e3da145c1
+                    type: Building
+                    address:
+                      addressLocality: London
+                      postalCode: EC4N 8AF
+                      streetAddress: 25 Walbrook
+                      type: PostalAddress
+                    category:
+                    - office
+                    containedInPlace:
+                      type: Polygon
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                    dataProvider: OperatorA
+                    description: Office block
+                    floorsAboveGround: 7
+                    floorsBelowGround: 0
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                    mapUrl: http://www.example.com
+                    occupier:
+                    - urn:ngsi-ld:Person:9830f692-7677-11e6-838b-4f9fb3dc5a4f
+                    openingHours:
+                    - Mo-Fr 10:00-19:00
+                    - Sa 10:00-22:00
+                    - Su 10:00-21:00
+                    owner:
+                    - urn:ngsi-ld::cdfd9cb8-ae2b-47cb-a43a-b9767ffd5c84
+                    - urn:ngsi-ld::1be9cd61-ef59-421f-a326-4b6c84411ad4
+                    source: http://www.example.com
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Building/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Building/Building/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Building:building-a85e3da145c1
+                    type: Building
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: London
+                        postalCode: EC4N 8AF
+                        streetAddress: 25 Walbrook
+                    category:
+                      type: Property
+                      value:
+                      - office
+                    containedInPlace:
+                      type: Property
+                      value:
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                        type: Polygon
+                    dataProvider:
+                      type: Property
+                      value: OperatorA
+                    description:
+                      type: Property
+                      value: Office block
+                    floorsAboveGround:
+                      type: Property
+                      value: 7
+                    floorsBelowGround:
+                      type: Property
+                      value: 0
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                    mapUrl:
+                      type: Property
+                      value: http://www.example.com
+                    occupier:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Person:9830f692-7677-11e6-838b-4f9fb3dc5a4f
+                    openingHours:
+                      type: Property
+                      value:
+                      - Mo-Fr 10:00-19:00
+                      - Sa 10:00-22:00
+                      - Su 10:00-21:00
+                    owner:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld::cdfd9cb8-ae2b-47cb-a43a-b9767ffd5c84
+                      - urn:ngsi-ld::1be9cd61-ef59-421f-a326-4b6c84411ad4
+                    source:
+                      type: Property
+                      value: http://www.example.com
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Building/master/context.jsonld
+components:
+  schemas:
+    Building:
+      $ref: https://smart-data-models.github.io/dataModel.Building/Building/model.yaml#/Building
