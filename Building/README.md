@@ -7,7 +7,7 @@ Version: 0.0.3
 Information on a given Building
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Building/Building/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Building/Building/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Building/blob/master/Building/doc/spec.md)
 
